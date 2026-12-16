@@ -41,8 +41,7 @@ const nextConfig = {
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
           {
             key: 'Permissions-Policy',
-            value:
-              'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()'
+            value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
           },
           {
             key: 'Strict-Transport-Security',

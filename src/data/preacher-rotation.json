@@ -1,12 +1,12 @@
 {
-  "startDate": "2026-10-18",
+  "startDate": "2026-12-20",
   "preachers": [
     {
-      "id": "hamid",
+      "id": "shahram",
       "name": {
-        "fa": "برادر حمید",
-        "nl": "Broeder Hamid",
-        "en": "Brother Hamid"
+        "fa": "برادر شهرام",
+        "nl": "Broeder Shahram",
+        "en": "Brother Shahram"
       }
     },
     {
@@ -15,14 +15,6 @@
         "fa": "برادر کاظم",
         "nl": "Broeder Kazem",
         "en": "Brother Kazem"
-      }
-    },
-    {
-      "id": "shahram",
-      "name": {
-        "fa": "برادر شهرام",
-        "nl": "Broeder Shahram",
-        "en": "Brother Shahram"
       }
     }
   ],

@@ -27,44 +27,48 @@ const Footer = ({ locale }) => {
         <div className="content-row">
           {/* Contact Section */}
           <div className="dark-glass" id="contact" tabIndex={-1}>
-            <h2 className="footer-heading">
-              <Link href={`/${locale}/contact`}>
-                {formatMessage({ id: 'contactTitle', defaultMessage: 'Contact' })}
-              </Link>
-            </h2>
-            <div className="contact">
-              <a href="tel:068371262" aria-label={formatMessage({ id: 'phone' })}>
-                <FaPhone />
-              </a>
-              <a href={`mailto:${contactEmail}`} aria-label={formatMessage({ id: 'email' })}>
-                <FaEnvelope />
-              </a>
+            <div className="footer-group">
+              <h2 className="footer-heading">
+                <Link href={`/${locale}/contact`}>
+                  {formatMessage({ id: 'contactTitle', defaultMessage: 'Contact' })}
+                </Link>
+              </h2>
+              <div className="contact">
+                <a href="tel:068371262" aria-label={formatMessage({ id: 'phone' })}>
+                  <FaPhone />
+                </a>
+                <a href={`mailto:${contactEmail}`} aria-label={formatMessage({ id: 'email' })}>
+                  <FaEnvelope />
+                </a>
+              </div>
             </div>
-            <h2 className="footer-heading">
-              {formatMessage({
-                id: 'socialMedia',
-                defaultMessage: 'Social Media'
-              })}
-            </h2>
-            <div className="contact">
-              <a
-                href="https://www.youtube.com/@LichtWereldKerk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-              >
-                <FaYoutube />
-              </a>
-              <a
-                href="https://www.instagram.com/noorejahan_farsi_church"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                <FaInstagram />
-              </a>
+            <div className="footer-group">
+              <h2 className="footer-heading">
+                {formatMessage({
+                  id: 'socialMedia',
+                  defaultMessage: 'Social Media'
+                })}
+              </h2>
+              <div className="contact">
+                <a
+                  href="https://www.youtube.com/@LichtWereldKerk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                >
+                  <FaYoutube />
+                </a>
+                <a
+                  href="https://www.instagram.com/noorejahan_farsi_church"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                >
+                  <FaInstagram />
+                </a>
+              </div>
             </div>
-            <div>
+            <div className="footer-group">
               <h2 className="footer-heading">IBAN</h2>
               <p lang="nl">{donation.organization}</p>
               <p className="footer-identifier" dir="ltr">
@@ -76,39 +80,47 @@ const Footer = ({ locale }) => {
 
           {/* Address Section */}
           <div className="dark-glass">
-            <h2 className="footer-heading">
-              {formatMessage({
-                id: 'visitingAddress',
-                defaultMessage: 'Visiting Address'
-              })}
-            </h2>
-            <p lang="nl" dir="ltr">
-              Hildo Kropstraat 8, 1328 BC Almere, Nederland
-            </p>
+            <div className="footer-group">
+              <h2 className="footer-heading">
+                {formatMessage({
+                  id: 'visitingAddress',
+                  defaultMessage: 'Visiting Address'
+                })}
+              </h2>
+              <p lang="nl" dir="ltr">
+                Hildo Kropstraat 8, 1328 BC Almere, Nederland
+              </p>
+            </div>
 
-            <h2 className="footer-heading">
-              {formatMessage({
-                id: 'CorrespondenceAddress',
-                defaultMessage: 'Correspondence Address'
-              })}
-            </h2>
-            <p lang="nl" dir="ltr">
-              Hildo Kropstraat 8, 1328 BC Almere
-            </p>
+            <div className="footer-group">
+              <h2 className="footer-heading">
+                {formatMessage({
+                  id: 'CorrespondenceAddress',
+                  defaultMessage: 'Correspondence Address'
+                })}
+              </h2>
+              <p lang="nl" dir="ltr">
+                Hildo Kropstraat 8, 1328 BC Almere
+              </p>
+            </div>
 
-            <h2 className="footer-heading">
-              {formatMessage({ id: 'kvk', defaultMessage: 'KVK' })}
-            </h2>
-            <p className="footer-identifier" dir="ltr">
-              {donation.kvk}
-            </p>
+            <div className="footer-group">
+              <h2 className="footer-heading">
+                {formatMessage({ id: 'kvk', defaultMessage: 'KVK' })}
+              </h2>
+              <p className="footer-identifier" dir="ltr">
+                {donation.kvk}
+              </p>
+            </div>
 
-            <h2 className="footer-heading">
-              {formatMessage({ id: 'RSIN', defaultMessage: 'RSIN' })}
-            </h2>
-            <p className="footer-identifier" dir="ltr">
-              {donation.rsin}
-            </p>
+            <div className="footer-group">
+              <h2 className="footer-heading">
+                {formatMessage({ id: 'RSIN', defaultMessage: 'RSIN' })}
+              </h2>
+              <p className="footer-identifier" dir="ltr">
+                {donation.rsin}
+              </p>
+            </div>
           </div>
         </div>
         <div className="footer-credit" lang="nl">

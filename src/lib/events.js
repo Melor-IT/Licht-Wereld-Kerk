@@ -78,8 +78,8 @@ function validateRotation(rotation) {
   const preachers = rotation.preachers;
   if (
     !Array.isArray(preachers) ||
-    preachers.length !== 3 ||
-    new Set(preachers.map((preacher) => preacher.id)).size !== 3 ||
+    preachers.length === 0 ||
+    new Set(preachers.map((preacher) => preacher.id)).size !== preachers.length ||
     preachers.some(
       (preacher) =>
         !preacher.id ||
@@ -89,7 +89,7 @@ function validateRotation(rotation) {
           : Object.values(preacher.name).some((name) => typeof name === 'string' && name.trim()))
     )
   ) {
-    throw new Error('Configure exactly three preachers with unique IDs and names.');
+    throw new Error('Configure at least one preacher, each with a unique ID and a name.');
   }
   for (const [date, id] of Object.entries(rotation.overrides || {})) {
     if (calendarDate(date).getUTCDay() !== 0 || !preachers.some((preacher) => preacher.id === id)) {
@@ -103,7 +103,8 @@ function applyPreacher(event, rotation) {
   // Calendar weeks, rather than elapsed Amsterdam hours, keep DST out of the rotation.
   const weeks =
     (calendarDate(event.date) - calendarDate(rotation.startDate)) / (7 * dayInMilliseconds);
-  const index = ((weeks % 3) + 3) % 3;
+  const count = rotation.preachers.length;
+  const index = ((weeks % count) + count) % count;
   const override = rotation.overrides?.[event.date];
   const preacher = override
     ? rotation.preachers.find(({ id }) => id === override)

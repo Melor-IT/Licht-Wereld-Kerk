@@ -40,7 +40,7 @@ export default async function LocaleLayout({ children, params }) {
   const direction = locale === 'fa' ? 'rtl' : 'ltr';
 
   return (
-    <html lang={locale} dir={direction}>
+    <html lang={locale} dir={direction} data-scroll-behavior="smooth">
       <head>
         <link
           rel="preload"

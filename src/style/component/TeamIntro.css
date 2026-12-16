@@ -49,4 +49,11 @@
     max-width: 480px;
     justify-self: center;
   }
+
+  /* Tall portraits would fill a whole phone screen; crop from the top to keep faces in view. */
+  .team-intro-photo img {
+    max-height: min(60vh, 440px);
+    object-fit: cover;
+    object-position: top center;
+  }
 }

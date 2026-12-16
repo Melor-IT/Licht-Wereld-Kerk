@@ -68,20 +68,38 @@ test('midnight timer accounts for 23-hour and 25-hour Amsterdam days', () => {
   assert.equal(getNextEventDayDelay(new Date('2026-10-25T22:59:59.999Z')), 1);
 });
 
-test('rotation starts Hamid, Kazem, Shahram and repeats from its fixed anchor', () => {
+test('rotation alternates Shahram and Kazem from its fixed anchor, without Hamid', () => {
   assert.deepEqual(
-    sundays(schedule('2026-10-18T12:00:00Z')).map(({ preacher }) => preacher.id),
-    ['hamid', 'kazem', 'shahram', 'hamid']
+    rotation.preachers.map(({ id }) => id),
+    ['shahram', 'kazem']
   );
   assert.deepEqual(
-    sundays(schedule('2026-10-26T12:00:00Z')).map(({ preacher }) => preacher.id),
-    ['shahram', 'hamid', 'kazem', 'shahram']
+    sundays(schedule('2026-12-20T12:00:00Z')).map(({ preacher }) => preacher.id),
+    ['shahram', 'kazem', 'shahram', 'kazem']
+  );
+  assert.deepEqual(
+    sundays(schedule('2026-12-21T12:00:00Z')).map(({ preacher }) => preacher.id),
+    ['kazem', 'shahram', 'kazem', 'shahram']
   );
   const anchor = Date.parse(`${rotation.startDate}T12:00:00Z`);
+  const count = rotation.preachers.length;
   for (let week = -80; week <= 80; week += 1) {
     const entry = sundays(schedule(new Date(anchor + week * 7 * 86400000)))[0];
-    assert.equal(entry.preacher.id, rotation.preachers[((week % 3) + 3) % 3].id);
+    assert.equal(entry.preacher.id, rotation.preachers[((week % count) + count) % count].id);
   }
+});
+
+test('rotation supports any roster size', () => {
+  const config = structuredClone(rotation);
+  config.preachers.push({ id: 'guest', name: { en: 'Guest' } });
+  assert.deepEqual(
+    sundays(schedule('2026-12-20T12:00:00Z', config)).map(({ preacher }) => preacher.id),
+    ['shahram', 'kazem', 'guest', 'shahram']
+  );
+  config.preachers = [config.preachers[1]];
+  assert.ok(
+    sundays(schedule('2026-12-20T12:00:00Z', config)).every(({ preacher }) => preacher.id === 'kazem')
+  );
 });
 
 test('override affects only its date, survives JSON reload, and deletion restores the previous speaker', () => {
@@ -101,25 +119,25 @@ test('preacher names and metadata have a single editable source', () => {
   const config = structuredClone(rotation);
   config.preachers[0].name.fa = 'نام ویرایش‌شده';
   config.preachers[0].bio = { fa: 'اطلاعات واعظ' };
-  const entries = sundays(schedule('2026-10-18T12:00:00Z', config));
+  const entries = sundays(schedule('2026-12-20T12:00:00Z', config));
   assert.equal(entries[0].speaker.fa, 'نام ویرایش‌شده');
-  assert.equal(entries[3].speaker.fa, 'نام ویرایش‌شده');
+  assert.equal(entries[2].speaker.fa, 'نام ویرایش‌شده');
   assert.deepEqual(entries[0].preacher.bio, { fa: 'اطلاعات واعظ' });
 });
 
-test('Sister Sima is a one-date guest and removing her override restores Kazem', () => {
+test('Sister Sima is a one-date guest and removing her override restores the rotation', () => {
   const entries = sundays(schedule('2026-10-19T12:00:00Z'));
   assert.equal(entries[0].date, '2026-10-25');
   assert.deepEqual(entries[0].speaker, { fa: 'خواهر سیما', nl: 'Zuster Sima', en: 'Sister Sima' });
   assert.equal(entries[0].title.nl, 'Kerkdienst met zuster Sima');
   assert.deepEqual(
     entries.slice(1).map(({ speaker }) => speaker.en),
-    ['Brother Shahram', 'Brother Hamid', 'Brother Kazem']
+    ['Brother Kazem', 'Brother Shahram', 'Brother Kazem']
   );
   const dated = structuredClone(events);
   delete dated.find(({ date }) => date === '2026-10-25').speaker;
   const restored = sundays(schedule('2026-10-19T12:00:00Z', rotation, dated));
-  assert.equal(restored[0].speaker.en, 'Brother Kazem');
+  assert.equal(restored[0].speaker.en, 'Brother Shahram');
   assert.deepEqual(restored.slice(1), entries.slice(1));
 });
 
@@ -169,7 +187,10 @@ test('rejects invalid anchor, roster, override, dates and duplicate Sundays', ()
       config.startDate = '2026-10-19';
     },
     (config) => {
-      config.preachers.pop();
+      config.preachers = [];
+    },
+    (config) => {
+      config.preachers[0].name = { en: '  ' };
     },
     (config) => {
       config.preachers[1].id = config.preachers[0].id;
@@ -178,10 +199,13 @@ test('rejects invalid anchor, roster, override, dates and duplicate Sundays', ()
       config.overrides['2026-10-25'] = 'unknown';
     },
     (config) => {
-      config.overrides['2026-10-26'] = 'hamid';
+      config.overrides['2026-10-26'] = 'kazem';
     },
     (config) => {
-      config.overrides['2026-02-30'] = 'hamid';
+      config.overrides['2026-02-30'] = 'kazem';
+    },
+    (config) => {
+      config.overrides['2026-12-27'] = 'hamid';
     }
   ]) {
     const config = structuredClone(rotation);
